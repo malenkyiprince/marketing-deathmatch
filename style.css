@@ -17,19 +17,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   box-shadow: inset 0 0 0 1px #fffc;
 }
 .brand { display: inline-flex; align-items: center; gap: 13px; font-size: 1.38rem; font-weight: 600; color: #103668; text-decoration: none; }
+.brand .brand-mark { display: inline-block; width: 43px; height: 43px; flex: 0 0 43px; }
 .prism {
-  width: 43px; height: 43px; clip-path: polygon(54% 0, 100% 72%, 61% 99%, 0 91%);
+  display: block; width: 100%; height: 100%; clip-path: polygon(54% 0, 100% 72%, 61% 99%, 0 91%);
   background: conic-gradient(from 30deg at 54% 65%, #ffaf23 0deg 77deg, #a84700 77deg 151deg, #f89200 151deg 214deg, #ffdc61 214deg 330deg, #ffb11d 330deg);
 }
-nav { display: flex; flex-wrap: wrap; }
-nav a {
-  padding: .35rem .8rem; border: 1px solid #7aa9cb; background: var(--glass); color: #063773;
-  text-decoration: none; font-size: .9rem; box-shadow: inset 0 0 0 1px #fffa;
-}
-nav a + a { border-left: 0; }
-nav a:first-child { border-radius: 4px 0 0 4px; }
-nav a:last-child { border-radius: 0 4px 4px 0; }
-nav a:hover, nav a:focus-visible { background: #eaf8ff; }
 .banner {
   position: relative; overflow: hidden; isolation: isolate; margin-top: 5px;
   padding: 35px 5% 42px; color: #fff; text-shadow: 0 1px 3px #773300;
@@ -59,7 +51,7 @@ p { margin: 0 0 9px; }
 }
 .review-body { padding: 12px 16px 17px; }
 .stars { color: #a95300; font-size: 1.28rem; line-height: 1.2; letter-spacing: 1px; }
-.author { margin: 3px 0 12px; font-size: .9rem; }
+.rating-caption { margin: 3px 0 0; font-size: .9rem; }
 audio { width: min(100%, 640px); }
 .player {
   display: grid; grid-template-columns: auto auto minmax(40px, 1fr) auto; align-items: center; gap: 10px;
@@ -78,10 +70,95 @@ footer { background: linear-gradient(#def3fc, #bddff1); border-top: 1px solid #9
 @media (max-width: 620px) {
   body { padding: 8px; }
   .masthead, .content { padding: 13px; }
-  nav a { padding-inline: .48rem; }
   .services { grid-template-columns: 1fr; }
   .services > div { padding: 7px 0; }
   .services > div + div { border-left: 0; border-top: 1px solid #dce4ee; }
   .player { grid-template-columns: auto minmax(0, 1fr) auto; }
   .player input { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.work-plan {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none; counter-reset: step;
+  border: 1px solid #a2bfd2; background: #f3faff;
+}
+.work-plan li { counter-increment: step; padding: 10px 12px; }
+.work-plan li + li { border-left: 1px solid #c7dae7; }
+.work-plan li::before { content: counter(step) "."; display: block; color: var(--blue); font-weight: bold; }
+.contact { margin-top: 24px; text-align: center; }
+.contact-button {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border: 1px solid #59000d; border-radius: 4px;
+  color: #fff; background: linear-gradient(#ae2535 0%, #941121 48%, #750817 50%, #900b1c 100%);
+  box-shadow: inset 0 0 0 1px #ffb6bc65; text-shadow: 0 1px 1px #4c000a;
+  font-weight: 600; text-decoration: none;
+}
+.contact-button:hover { background: linear-gradient(#bc2c3d 0%, #a0182a 48%, #830b1b 50%, #a01024 100%); }
+.contact-button:active { background: #680815; }
+@media (max-width: 720px) {
+  .work-plan { grid-template-columns: 1fr; }
+  .work-plan li + li { border-left: 0; border-top: 1px solid #c7dae7; }
+  .work-plan li::before { display: inline-block; min-width: 1.5em; }
+}
+
+/* Each desktop icon occupies one quadrant of the transparent sheet. */
+.aero-icon {
+  display: block; width: 88px; height: 88px; flex: 0 0 88px;
+  background: url("./aero-icons.png") no-repeat;
+  background-size: 200% 200%;
+}
+.strategy-icon { background-position: left top; }
+.creative-icon { background-position: right top; }
+.campaign-icon { background-position: left bottom; }
+/* The audio artwork occupies the left half of the sprite. */
+.audio-icon {
+  background: url("./review-contact-icons.png") no-repeat;
+  background-size: 200% 100%;
+}
+.audio-icon { background-position: left center; }
+.telegram-icon {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; flex: 0 0 19px;
+  filter: drop-shadow(0 1px 1px #4c000a);
+}
+.telegram-icon::before {
+  content: ""; width: 100%; height: 100%;
+  background: linear-gradient(150deg, #fff 43%, #ffd9de);
+  clip-path: polygon(0 42%, 100% 3%, 81% 97%, 52% 72%, 38% 87%, 31% 61%, 79% 24%, 23% 54%);
+}
+.services > div { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; }
+.services { grid-template-rows: auto auto 1fr; }
+.services > div { grid-row: span 3; grid-template-rows: subgrid; }
+.review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.easter-egg { display: inline-flex; position: relative; flex: none; cursor: pointer; }
+.easter-egg:focus-visible { outline: 2px solid #065cb2; outline-offset: 3px; }
+.eyes-egg, .fate-egg { display: inline-block; }
+.easter-egg-message {
+  position: fixed; z-index: 10; top: 0; left: 0;
+  width: max-content; max-width: min(290px, calc(100vw - 24px)); padding: 8px 11px;
+  border: 1px solid #620817; border-radius: 4px;
+  background: linear-gradient(#550b17 0%, #34040e 46%, #1c0107 50%, #140005 100%);
+  color: #ffdce0; box-shadow: inset 0 0 0 1px #cb415b60, 0 3px 9px #22000b70;
+  font: 600 .78rem/1.5 "Segoe UI", Tahoma, sans-serif; letter-spacing: .035em;
+  text-shadow: none; pointer-events: none; overflow-wrap: anywhere;
+}
+.easter-egg-message[aria-hidden="true"] { display: none; }
+.eyes-message {
+  width: min(232px, calc(100vw - 24px)); padding: 9px 12px 12px;
+  text-align: center;
+}
+.hidden-eyes {
+  display: block; width: min(140px, 100%); aspect-ratio: 2.35;
+  margin: 0 auto 3px; mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse at center, #000 34%, transparent 73%);
+}
+.hidden-eyes img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%;
+  filter: grayscale(1) contrast(1.35) brightness(.82);
+}
+@media (max-width: 620px) {
+  .services { grid-template-rows: none; }
+  .services > div { grid-row: auto; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 9px; }
+  .services > div > :first-child { grid-row: span 2; align-self: center; }
+  .services .aero-icon { width: 72px; height: 72px; }
+  .services h3 { align-self: end; }
+  .review-header .aero-icon { width: 68px; height: 68px; }
 }
