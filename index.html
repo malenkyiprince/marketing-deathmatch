@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Marketing Deathmatch — незалежна маркетингова агенція. Стратегія, креатив та рекламні кампанії.">
+  <title>Marketing Deathmatch</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="masthead">
+      <a class="brand" href="#top"><span class="prism" aria-hidden="true"></span>Marketing Deathmatch</a>
+      <nav aria-label="Навігація">
+        <a href="#top">Головна</a>
+        <a href="#about">Про агенцію</a>
+        <a href="#services">Послуги</a>
+        <a href="#review">Відгуки</a>
+      </nav>
+    </header>
+    <main>
+      <section class="banner">
+        <h1>Marketing Deathmatch</h1>
+        <p>Стратегія, креатив та рекламні кампанії</p>
+      </section>
+      <div class="content">
+        <section id="about">
+          <h2>Про агенцію</h2>
+          <p>Marketing Deathmatch — незалежна маркетингова агенція. Розробляємо стратегії просування, створюємо рекламні матеріали та запускаємо кампанії для бізнесу.</p>
+          <p>Команда агенції складається з однієї людини. Засновник особисто веде кожен проєкт — від першої консультації до запуску.</p>
+        </section>
+        <section id="services">
+          <h2>Послуги</h2>
+          <div class="services">
+            <div><h3>Маркетингова стратегія</h3><p>Аналіз аудиторії та план просування.</p></div>
+            <div><h3>Рекламні креативи</h3><p>Концепції, тексти та візуальні матеріали.</p></div>
+            <div><h3>Рекламні кампанії</h3><p>Запуск, аналітика та оптимізація.</p></div>
+          </div>
+        </section>
+        <section id="review" class="review">
+          <h2>Відгуки клієнтів</h2>
+          <div class="review-body">
+            <h3>П’ять зірок</h3>
+            <div class="stars" aria-label="5 із 5 зірок">★★★★★</div>
+            <p class="author">Анонімний клієнт</p>
+            <audio id="recording" controls preload="metadata" aria-label="Голосовий відгук">
+              <source src="./review_0317.wav" type="audio/wav">
+            </audio>
+            <div class="player" id="player" hidden>
+              <button id="play" type="button" aria-label="Відтворити"><span aria-hidden="true">▶</span></button>
+              <span id="filename">review_0317.wav</span>
+              <input id="position" type="range" min="0" max="30" value="0" step="0.1" aria-label="Позиція відтворення" disabled>
+              <span id="time">0:00 / —:—</span>
+            </div>
+            <p id="status" class="status" role="status" hidden></p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>© Marketing Deathmatch</footer>
+  </div>
+</body>
+</html>
